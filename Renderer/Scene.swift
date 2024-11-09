@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 A container for all of the resources (textures, buffers, and meshes) that the renderer uses.
@@ -171,13 +171,13 @@ class Scene {
         
         // Create quad for fullscreen composition drawing
         let quadVertices: [AAPLSimpleVertex] = [
-            .init(position: .init(x: -1, y: -1)),
-            .init(position: .init(x: -1, y:  1)),
-            .init(position: .init(x:  1, y: -1)),
-            
-            .init(position: .init(x:  1, y: -1)),
-            .init(position: .init(x: -1, y:  1)),
-            .init(position: .init(x:  1, y:  1))
+            AAPLSimpleVertex(position: vector_float2(x: -1, y: -1)),
+            AAPLSimpleVertex(position: vector_float2(x: -1, y: 1)),
+            AAPLSimpleVertex(position: vector_float2(x: 1, y: -1)),
+
+            AAPLSimpleVertex(position: vector_float2(x: 1, y: -1)),
+            AAPLSimpleVertex(position: vector_float2(x: -1, y: 1)),
+            AAPLSimpleVertex(position: vector_float2(x: 1, y: 1))
         ]
         
         quadVertexBuffer = .init(device: device, array: quadVertices)

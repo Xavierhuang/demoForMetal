@@ -1,5 +1,5 @@
 /*
-See LICENSE folder for this sample’s licensing information.
+See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
 Header containing types and enum constants shared between Metal shaders and C/Swift source
@@ -74,8 +74,8 @@ typedef struct
     matrix_float4x4 projection_matrix;
     matrix_float4x4 projection_matrix_inverse;
     matrix_float4x4 view_matrix;
-    uint framebuffer_width;
-    uint framebuffer_height;
+    uint32_t framebuffer_width;
+    uint32_t framebuffer_height;
 
     // Per Mesh frameData
     matrix_float4x4 temple_modelview_matrix;

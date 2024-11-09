@@ -6,7 +6,7 @@ Avoid expensive lighting calculations by implementing a deferred lighting render
 
 This sample demonstrates a deferred lighting renderer that implements shadows using a shadow map, and culls light volumes using the stencil buffer.
 
-![Screenshot of the sample app running to show the rich lighting effects.](Documentation/DeferredLighting.png)
+![Screenshot of the sample app running to show the rich lighting effects.](Documentation/deferred-lighting-swift-1-DeferredLighting.png)
 
 Deferred lighting can render a large number of lights more easily than forward lighting. For example, with forward lighting, in a scene with many lights, it's infeasible for every fragment to calculate the contribution of every light. Complex sorting and binning algorithms must be implemented to limit the calculation of light contributions to only those lights affecting each fragment. With deferred lighting, multiple lights can be applied to the scene with ease.
 
@@ -40,7 +40,7 @@ A traditional deferred lighting renderer is typically separated into two render 
 
 * **Second pass: Deferred lighting and composition.** The renderer draws each light volume, using the G-buffer data to reconstruct the position of each fragment and apply the lighting calculations. As the lights are drawn, the output of each light is blended on top of the previous light outputs. Finally, the renderer composites other data, such as shadows and directional lighting, onto the scene by executing a full-screen quad or a compute kernel.
 
-![Diagram showing the outputs of the two render passes in a traditional deferred lighting algorithm.](Documentation/TraditionalDeferredLighting.png)
+![Diagram showing the outputs of the two render passes in a traditional deferred lighting algorithm.](Documentation/deferred-lighting-swift-2-TraditionalDeferredLighting.png)
 
 - Note: Some macOS GPUs have an *immediate mode rendering* (IMR) architecture. On IMR GPUs, a deferred lighting renderer can only be implemented with at least two render passes. Therefore, the sample implements a two-pass deferred lighting algorithm for the macOS version of the app. The iOS and tvOS simulators run on macOS Metal implementations so these also use the two-pass deferred lighting algorithm.
 
@@ -53,13 +53,13 @@ Apple silicon GPUs, found on all iOS and tvOS device and now certain macOS devic
 
 When `MTLStoreAction.store` is set as a store action, output data for the render targets of a render pass is written from tile memory to system memory, where the render targets are backed by textures. If this data is then used for a subsequent render pass, input data from these textures is read from system memory into a texture cache in the GPU. Therefore, a traditional deferred lighting renderer that accesses system memory requires G-buffer data to be stored in system memory between the first and second render passes.
 
-![Diagram showing how G-buffer data in a traditional deferred lighting algorithm is transferred between the GPU and system memory.](Documentation/TraditionalDeferredLightingOnTBDR.png)
+![Diagram showing how G-buffer data in a traditional deferred lighting algorithm is transferred between the GPU and system memory.](Documentation/deferred-lighting-swift-3-TraditionalDeferredLightingOnTBDR.png)
 
 However, because of the TBDR architecture, Apple silicon GPUs can also read data from tile memory at any given time. This allows fragment shaders to read from and perform calculations on render targets in tile memory, before this data is written to tile memory again. This feature allows the sample to avoid storing G-buffer data in system memory between the first and second render passes; thus, a deferred lighting renderer can be implemented with a single render pass.
 
 G-buffer data is produced and consumed exclusively by the GPU, not the CPU, within the single render pass. Therefore, this data isn't loaded from system memory before the render pass begins, nor is it stored in system memory after the render pass finishes. Instead of reading G-buffer data from a texture in system memory, the lighting fragment functions read data from the G-buffer while it's still attached to the render pass as a render target. Thus, system memory doesn't need to be allocated for G-buffer textures, and each of these textures can be declared with a `MTLStorageMode.memoryless` storage mode.
 
-![Diagram showing how G-buffer data in a single-pass deferred lighting algorithm is accessed in tile memory.](Documentation/SinglePassDeferredLightingOnTBDR.png)
+![Diagram showing how G-buffer data in a single-pass deferred lighting algorithm is accessed in tile memory.](Documentation/deferred-lighting-swift-4-SinglePassDeferredLightingOnTBDR.png)
 
 - Note: The feature that allows a TBDR GPU to read from attached render targets in a fragment function is also known as *programmable blending*.
 
@@ -67,11 +67,11 @@ G-buffer data is produced and consumed exclusively by the GPU, not the CPU, with
 
 By default, when a fragment shader writes data to a pixel, the GPU waits until the shader has completely finished writing to that pixel before beginning the execution of another fragment shader for that same pixel.
 
-![Diagram showing two lights executed by a fragment shader, without raster order groups.](Documentation/DeferredLightingWithoutRasterOrderGroups.png)
+![Diagram showing two lights executed by a fragment shader, without raster order groups.](Documentation/deferred-lighting-swift-5-DeferredLightingWithoutRasterOrderGroups.png)
 
 Raster order groups allow apps to increase the parallelization of the GPU's fragment shaders. With raster order groups, a fragment function can separate render targets into different execution groups. This separation allows the GPU to read from and perform calculations on render targets in one group, before a previous instance of a fragment shader has finished writing data to pixels in another group.
 
-![Diagram showing two lights executed by a fragment shader, with raster order groups.](Documentation/DeferredLightingWithRasterOrderGroups.png)
+![Diagram showing two lights executed by a fragment shader, with raster order groups.](Documentation/deferred-lighting-swift-6-DeferredLightingWithRasterOrderGroups.png)
 
 In this sample, some lighting fragment functions use these raster order groups:
 
@@ -134,7 +134,7 @@ encodePass(into: commandBuffer,
 
 The sample renders a shadow map for the single directional light in the scene (the sun) by rendering the model from the light's perspective.
 
-![Rendering that shows the shadow map.](Documentation/ShadowMap.png)
+![Rendering that shows the shadow map.](Documentation/deferred-lighting-swift-7-ShadowMap.png)
 
 The render pipeline for the shadow map has a vertex function but not a fragment function; therefore, the sample can determine the screen-space depth value written to the shadow map without executing further stages of the render pipeline. (Additionally, the render executes quickly because it doesn't have a fragment function.)
 
@@ -175,7 +175,7 @@ The sample's G-buffer contains these textures:
 * `normalShadow`, which stores normal and shadow data. Normal data is stored in the `x`, `y`, and `z` components; shadow data is stored in the `w` component.
 * `depth`, which stores depth values in eye space.
 
-![Rendering that shows the G-buffer textures.](Documentation/GBufferTextures.png)
+![Rendering that shows the G-buffer textures.](Documentation/deferred-lighting-swift-8-GBufferTextures.png)
 
 When the sample renders the G-buffer, both the traditional and single pass deferred renderers attach all the G-buffer textures as render targets for the render pass. However, because devices using a TBDR architecture can both render the G-buffer and read from it in a single render pass, the sample creates the G-buffer textures with a memoryless storage mode, which indicates that system memory isn't allocated for these textures. Instead, these textures are allocated and populated only in tile memory for the duration of the render pass.
 
@@ -320,11 +320,11 @@ Because the draw call in `encodeLightMaskStage` increments the stencil values fo
 
 The following diagrams show the difference in fragment coverage between a rendered frame that uses this stencil mask algorithm and another that doesn't. When the algorithm is enabled, pixels in green are pixels for which the point light fragment function was executed.
 
-![Rendering that shows point light fragment coverage when the stencil mask is enabled.](Documentation/StencilMaskOnly.png)
+![Rendering that shows point light fragment coverage when the stencil mask is enabled.](Documentation/deferred-lighting-swift-9-StencilMaskOnly.png)
 
 When the algorithm is disabled, pixels in green and red are pixels for which the point light fragment function was executed.
 
-![Rendering that shows point light fragment coverage when the stencil mask is disabled.](Documentation/StencilMaskVSFullVolumes.png)
+![Rendering that shows point light fragment coverage when the stencil mask is disabled.](Documentation/deferred-lighting-swift-10-StencilMaskVSFullVolumes.png)
 
 ## Render the Skybox and Fairy Lights
 
