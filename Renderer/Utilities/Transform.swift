@@ -25,7 +25,7 @@ enum Transform {
         let col1 = SIMD4<Float>(0, 1, 0, 0)
         let col2 = SIMD4<Float>(0, 0, 1, 0)
         let col3 = SIMD4<Float>(translation, 1)
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
     /// A 4x4 rotation matrix specified by an angle and an axis or rotation.
@@ -44,7 +44,7 @@ enum Transform {
         let col2 = SIMD4<Float>(x * z * ci + y * st, y * z * ci - x * st, ct + z * z * ci, 0)
         let col3 = SIMD4<Float>(0, 0, 0, 1)
         
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
     /// A 4x4 uniform scale matrix specified by x, y, and z components.
@@ -54,7 +54,7 @@ enum Transform {
         let col2 = SIMD4<Float>(0, 0, scale.z, 0)
         let col3 = SIMD4<Float>(0, 0, 0, 1)
         
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
     /// Returns a 3x3 normal matrix from a 4x4 model matrix
@@ -62,7 +62,7 @@ enum Transform {
         let col0 = modelMatrix.columns.0.xyz
         let col1 = modelMatrix.columns.1.xyz
         let col2 = modelMatrix.columns.2.xyz
-        return .init(col0, col1, col2)
+        return simd_float3x3(col0, col1, col2)
     }
     
     /// A left-handed orthographic projection
@@ -77,7 +77,7 @@ enum Transform {
         let col1 = SIMD4<Float>(0, 2 / (top - bottom), 0, 0)
         let col2 = SIMD4<Float>(0, 0, 1 / (farZ - nearZ), 0)
         let col3 = SIMD4<Float>((left + right) / (left - right), (top + bottom) / (bottom - top), nearZ / (nearZ - farZ), 1)
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
     /// A left-handed perspective projection
@@ -94,7 +94,7 @@ enum Transform {
         let col2 = SIMD4<Float>(0, 0, zs, 1)
         let col3 = SIMD4<Float>(0, 0, -nearZ * zs, 0)
         
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
     /// Returns a left-handed matrix which looks from a point (the "eye") at a target point, given the up vector.
@@ -110,7 +110,7 @@ enum Transform {
         let col2 = SIMD4<Float>(x.z, y.z, z.z, 0)
         let col3 = SIMD4<Float>(t.x, t.y, t.z, 1)
         
-        return .init(col0, col1, col2, col3)
+        return simd_float4x4(col0, col1, col2, col3)
     }
     
 }

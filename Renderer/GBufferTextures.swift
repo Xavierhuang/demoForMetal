@@ -2,7 +2,7 @@
 See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
-A container G-buffer textures.
+A container for geometry buffer textures.
 */
 
 import Metal

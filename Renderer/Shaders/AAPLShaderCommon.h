@@ -11,7 +11,7 @@ Header containing structure shared between .metal shader files
 #define AAPLLightingROG  0
 #define AAPLGBufferROG   1
 
-// G-buffer outputs using Raster Order Groups
+// Geometry buffer outputs using Raster Order Groups
 struct GBufferData
 {
     half4 lighting        [[color(AAPLRenderTargetLighting), raster_order_group(AAPLLightingROG)]];

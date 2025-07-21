@@ -12,7 +12,7 @@ Header defining preprocessor conditional values that control the configuration o
 #define TARGET_OS_SIMULATOR 1
 #endif
 
-// When enabled, writes depth values in eye space to the g-buffer depth
+// When enabled, writes depth values in eye space to the geometry buffer (g-buffer) depth
 // component. This allows the deferred pass to calculate the eye space fragment
 // position more easily in order to apply lighting.  When disabled, the screen
 // depth is written to the g-buffer depth component and an extra inverse

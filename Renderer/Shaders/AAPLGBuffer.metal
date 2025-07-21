@@ -2,7 +2,7 @@
 See the LICENSE.txt file for this sample’s licensing information.
 
 Abstract:
-Metal shaders used to create G-buffer
+Metal shaders that create the geometry buffer.
 */
 #include <metal_stdlib>
 

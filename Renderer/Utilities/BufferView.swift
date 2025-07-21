@@ -30,17 +30,7 @@ struct BufferView<Element> {
         self.buffer.label = label
         self.count = count
     }
-    
-    /// Initializes the buffer with the contents of the provided array.
-    init(device: MTLDevice, array: [Element], options: MTLResourceOptions = []) {
-        
-        guard let buffer = device.makeBuffer(bytes: array, length: MemoryLayout<Element>.stride * array.count, options: .storageModeShared) else {
-            fatalError("Failed to create MTLBuffer")
-        }
-        self.buffer = buffer
-        self.count = array.count
-    }
-    
+
     /// Replaces the buffer's memory at the specified element index with the provided value.
     func assign(_ value: Element, at index: Int = 0) {
         precondition(index <= count - 1, "Index \(index) is greater than maximum allowable index of \(count - 1) for this buffer.")
@@ -50,16 +40,36 @@ struct BufferView<Element> {
     }
     
     /// Replaces the buffer's memory with the values in the array.
-    func assign(with array: [Element]) {
-        let byteCount = array.count * stride
-        precondition(byteCount == buffer.length, "Mismatch between the byte count of the array's contents and the MTLBuffer length.")
-        buffer.contents().copyMemory(from: array, byteCount: byteCount)
-    }
+    ///
+    /// This method generates a warning and doesn't have any callers.
+    // func assign(with array: [Element]) {
+    //     let byteCount = array.count * stride
+    //     precondition(byteCount == buffer.length, "Mismatch between the byte count of the array's contents and the MTLBuffer length.")
+    //     buffer.contents().copyMemory(from: array, byteCount: byteCount)
+    // }
     
     /// Returns a copy of the value at the specified element index in the buffer.
     subscript(index: Int) -> Element {
         precondition(stride * index <= buffer.length - stride, "This buffer is not large enough to have an element at the index: \(index)")
         return buffer.contents().advanced(by: index * stride).load(as: Element.self)
+    }
+}
+
+extension BufferView where Element == AAPLSimpleVertex {
+    /// Initializes the buffer with the contents of the provided array.
+    init(device: MTLDevice, array: [Element], options: MTLResourceOptions = []) {
+
+        let length = array.count * MemoryLayout<Element>.stride
+        let simpleVertexBuffer = device.makeBuffer(bytes: array,
+                                                   length: length,
+                                                   options: .storageModeShared)
+
+        guard let simpleVertexBuffer else {
+            fatalError("The Metal device can't create a buffer for a simple vertex array.")
+        }
+
+        buffer = simpleVertexBuffer
+        count = array.count
     }
 }
 

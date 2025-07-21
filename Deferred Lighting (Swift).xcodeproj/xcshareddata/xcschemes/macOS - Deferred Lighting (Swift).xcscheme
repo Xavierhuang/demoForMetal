@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1600"
+   LastUpgradeVersion = "1640"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -17,7 +17,7 @@
                BlueprintIdentifier = "37F33ECF243EC86C00F89254"
                BuildableName = "DeferredLighting Swift.app"
                BlueprintName = "macOS - Deferred Lighting (Swift)"
-               ReferencedContainer = "container:DeferredLighting Swift.xcodeproj">
+               ReferencedContainer = "container:Deferred Lighting (Swift).xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,7 +47,7 @@
             BlueprintIdentifier = "37F33ECF243EC86C00F89254"
             BuildableName = "DeferredLighting Swift.app"
             BlueprintName = "macOS - Deferred Lighting (Swift)"
-            ReferencedContainer = "container:DeferredLighting Swift.xcodeproj">
+            ReferencedContainer = "container:Deferred Lighting (Swift).xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -64,7 +64,7 @@
             BlueprintIdentifier = "37F33ECF243EC86C00F89254"
             BuildableName = "DeferredLighting Swift.app"
             BlueprintName = "macOS - Deferred Lighting (Swift)"
-            ReferencedContainer = "container:DeferredLighting Swift.xcodeproj">
+            ReferencedContainer = "container:Deferred Lighting (Swift).xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

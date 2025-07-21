@@ -180,12 +180,13 @@ class Scene {
             AAPLSimpleVertex(position: vector_float2(x: 1, y: 1))
         ]
         
-        quadVertexBuffer = .init(device: device, array: quadVertices)
-        
-        pointLights = .init(device: device,
-                            count: numberOfLights,
-                            label: "LightData",
-                            options: .storageModeShared)
+        quadVertexBuffer = BufferView<AAPLSimpleVertex>(device: device,
+                                                        array: quadVertices)
+
+        pointLights = BufferView<AAPLPointLight>(device: device,
+                                                 count: numberOfLights,
+                                                 label: "LightData",
+                                                 options: .storageModeShared)
         
         let storageMode = MTLResourceOptions.storageModeShared
         for index in 0..<maxFramesInFlight {
@@ -297,8 +298,9 @@ class Scene {
             fairyVertices.append(AAPLSimpleVertex(position: position))
         }
         
-        fairy = .init(device: device, array: fairyVertices)
-        
+        fairy = BufferView<AAPLSimpleVertex>(device: device,
+                                             array: fairyVertices)
+
         do {
             fairyMap = try textureLoader.newTexture(name: "FairyMap",
                                                     scaleFactor: 1.0,
@@ -312,56 +314,72 @@ class Scene {
         populateLights()
     }
     
-    /// Initialize light positions and colors
+    /// Creates lights and assigns each a different position, speed, and color.
     func populateLights() {
                 
         for index in 0..<numberOfLights {
-            var distance: Float = 0
-            var height: Float = 0
-            var angle: Float = 0
-            var speed: Float = 0
-            
-            if index < treeLights {
-                distance = .random(in: 38...42)
-                height = .random(in: 0...1)
-                angle = .random(in: 0...(2 * .pi))
-                speed = .random(in: 0.003...0.014)
-            } else if index < groundLights {
-                distance = .random(in: 140...260)
-                height = .random(in: 140...150)
-                angle = .random(in: 0...(2 * .pi))
-                speed = .random(in: 0.006...0.027)
-                speed *= .randomSign
-            } else if index < columnLights {
-                distance = .random(in: 365...380)
-                height = .random(in: 150...190)
-                angle = .random(in: 0...2 * .pi)
-                speed = .random(in: 0.004...0.014)
-                speed *= .randomSign
-            }
-            
-            speed *= 0.5
-            
-            let position = SIMD4<Float>(distance * sinf(angle), height, distance * cosf(angle), 1)
+            let (position, speed) = createLightPositionAndSpeed(index)
             originalLightPositions.append(position)
             
             var pointLight = AAPLPointLight()
-            
             pointLight.light_radius = .random(in: 25...35) / 10.0
             pointLight.light_speed = speed
-            
-            let colorId = .random(in: 0...Int.max) % 3
-            if colorId == 0 {
-                pointLight.light_color = .init(x: .random(in: 4...6), y: .random(in: 0...4), z: .random(in: 0...4))
-            } else if colorId == 1 {
-                pointLight.light_color = .init(x: .random(in: 0...4), y: .random(in: 4...6), z: .random(in: 0...4))
-            } else {
-                pointLight.light_color = .init(x: .random(in: 0...4), y: .random(in: 0...4), z: .random(in: 4...6))
-            }
+            pointLight.light_color = createLightColor()
             pointLights.assign(pointLight, at: index)
         }
     }
-    
+
+    func createLightPositionAndSpeed(_ index: Int) -> (SIMD4<Float>, Float) {
+        var distance: Float = 0
+        var height: Float = 0
+        var angle: Float = 0
+        var speed: Float = 0
+
+        if index < treeLights {
+            distance = .random(in: 38...42)
+            height = .random(in: 0...1)
+            angle = .random(in: 0...(2 * .pi))
+            speed = .random(in: 0.003...0.014)
+        } else if index < groundLights {
+            distance = .random(in: 140...260)
+            height = .random(in: 140...150)
+            angle = .random(in: 0...(2 * .pi))
+            speed = .random(in: 0.006...0.027)
+            speed *= .randomSign
+        } else if index < columnLights {
+            distance = .random(in: 365...380)
+            height = .random(in: 150...190)
+            angle = .random(in: 0...2 * .pi)
+            speed = .random(in: 0.004...0.014)
+            speed *= .randomSign
+        }
+
+        speed *= 0.5
+
+        let position = SIMD4<Float>(distance * sinf(angle),
+                                    height,
+                                    distance * cosf(angle),
+                                    1)
+        return (position, speed)
+    }
+
+    func createLightColor() -> vector_float3 {
+        let colorId = .random(in: 0...Int.max) % 3
+        if colorId == 0 {
+            return vector_float3(x: .random(in: 4...6),
+                                 y: .random(in: 0...4),
+                                 z: .random(in: 0...4))
+        } else if colorId == 1 {
+            return vector_float3(x: .random(in: 0...4),
+                                 y: .random(in: 4...6),
+                                 z: .random(in: 0...4))
+        } else {
+            return vector_float3(x: .random(in: 0...4),
+                                 y: .random(in: 0...4),
+                                 z: .random(in: 4...6))
+        }
+    }
+
     /// Update light positions for the current frame.
     func updateLights(frameNumber: Int, modelViewMatrix: simd_float4x4) {
                 
@@ -419,20 +437,20 @@ class Scene {
         let cameraRotationAxis = SIMD3<Float>(0, 1, 0)
         let cameraRotationMatrix = Transform.rotationMatrix(radians: cameraRotationRadians, axis: cameraRotationAxis)
         
-        let viewMatrix = Transform.look(eye: .init(x: 0, y: 18, z: -50),
-                                        target: .init(x: 0, y: 5, z: 0),
-                                        up: .init(x: 0, y: 1, z: 0))
-        
+        let viewMatrix = Transform.look(eye: SIMD3<Float>(x: 0, y: 18, z: -50),
+                                        target: SIMD3<Float>(x: 0, y: 5, z: 0),
+                                        up: SIMD3<Float>(x: 0, y: 1, z: 0))
+
         let rotatedViewMatrix = viewMatrix * cameraRotationMatrix
         frameData.view_matrix = rotatedViewMatrix
         
-        let templeScaleMatrix = Transform.scaleMatrix(.init(0.1, 0.1, 0.1))
+        let templeScaleMatrix = Transform.scaleMatrix(SIMD3<Float>(0.1, 0.1, 0.1))
         
-        let templeTranslationMatrix = Transform.translationMatrix(.init(0, -10, 0))
+        let templeTranslationMatrix = Transform.translationMatrix(SIMD3<Float>(0, -10, 0))
         let templeModelMatrix = templeTranslationMatrix * templeScaleMatrix
         frameData.temple_model_matrix = templeModelMatrix
         frameData.temple_modelview_matrix = rotatedViewMatrix * templeModelMatrix
-        frameData.temple_normal_matrix = Transform.normalMatrix(from: templeModelMatrix)
+        frameData.temple_normal_matrix = Transform.normalMatrix(from: frameData.temple_modelview_matrix)
         
         let skyRotation = Float(frameNumber) * 0.005 - .pi * 0.75
         let skyRotationAxis = SIMD3<Float>(0, 1, 0)
