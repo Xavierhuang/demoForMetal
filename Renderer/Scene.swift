@@ -6,6 +6,9 @@ A container for all of the resources (textures, buffers, and meshes) that the re
 */
 
 import MetalKit
+#if os(macOS)
+import QuartzCore
+#endif
 
 // The max number of command buffers in flight
 let maxFramesInFlight = 3
@@ -18,8 +21,11 @@ class Scene {
     // Current frame number
     var frameNumber: Int = 0
     
+    // Frame time tracking for FPS calculation
+    private var lastFrameTime: CFTimeInterval = 0
+    
     // The total number of lights
-    let numberOfLights = 256
+    let numberOfLights = 2000
     
     // 30% of lights are around the tree
     let treeLights: Int
@@ -71,6 +77,29 @@ class Scene {
     
     // Array of meshes loaded from the model file
     var meshes = [Mesh]()
+    
+    // Array of Samus meshes
+    var samusMeshes = [Mesh]()
+    
+    // Samus scale (adjustable with arrow keys)
+    var samusScale: Float = 5.0
+    
+    // Camera controls (macOS only)
+    #if os(macOS)
+    var cameraDistance: Float = 35.0  // Closer for better view
+    var cameraRotationY: Float = .pi  // Face forward (180 degrees)
+    var cameraRotationX: Float = 0.35   // Slightly elevated
+    var targetPosition = SIMD3<Float>(0, 3, 0)  // Focus on Samus area
+    #endif
+    
+    // Performance metrics
+    private var frameTimeHistory: [Float] = []
+    private let maxFrameTimeHistory = 60
+    var averageFPS: Float {
+        guard !frameTimeHistory.isEmpty else { return 0 }
+        let avgFrameTime = frameTimeHistory.reduce(0, +) / Float(frameTimeHistory.count)
+        return 1.0 / avgFrameTime
+    }
     
     // Mesh buffer for simple Quad
     let quadVertexBuffer: BufferView<AAPLSimpleVertex>
@@ -219,6 +248,14 @@ class Scene {
         }
         
         meshes = Mesh.loadMeshes(url: modelFileURL, vertexDescriptor: modelIOVertexDescriptor, device: device)
+        
+        // Load Samus model
+        guard let samusFileURL = Bundle.main.url(forResource: "samus 2", withExtension: "obj") else {
+            fatalError("Assets/Meshes/samus 2.obj not found in Main Bundle.")
+        }
+        
+        samusMeshes = Mesh.loadMeshes(url: samusFileURL, vertexDescriptor: modelIOVertexDescriptor, device: device)
+        print("Loaded \(samusMeshes.count) Samus mesh(es)")
         
         // Create an icosahedron mesh for fairy light volumes
         do {
@@ -432,47 +469,161 @@ class Scene {
         frameData.shininess_factor = 1
         frameData.fairy_specular_intensity = 32
         
-        let cameraRotationRadians = Float(frameNumber) * 0.0025 + .pi
+        // Update performance metrics
+        // Calculate frame time using system time
+        let currentTime = CACurrentMediaTime()
+        let currentFrameTime: Float
+        if lastFrameTime > 0 {
+            currentFrameTime = Float(currentTime - lastFrameTime)
+        } else {
+            currentFrameTime = 1.0 / 60.0  // Default 60fps for first frame
+        }
+        lastFrameTime = currentTime
+        frameTimeHistory.append(currentFrameTime)
+        if frameTimeHistory.count > maxFrameTimeHistory {
+            frameTimeHistory.removeFirst()
+        }
         
+        // Camera controls (macOS only)
+        #if os(macOS)
+        // Mouse drag to rotate camera - only when left button is pressed
+        if Mouse.isMouseButtonPressed(button: .left) {
+            let mouseDX = Mouse.getDX()
+            let mouseDY = Mouse.getDY()
+            // Only update if there's actual movement
+            if abs(mouseDX) > 0.001 || abs(mouseDY) > 0.001 {
+                cameraRotationY += Float(mouseDX) * 0.005
+                cameraRotationX = max(-Float.pi/2 + 0.1, min(Float.pi/2 - 0.1, cameraRotationX - Float(mouseDY) * 0.005))
+            }
+        }
+        
+        // Scroll wheel to zoom
+        let scrollDelta = Mouse.getDWheel()
+        cameraDistance = max(10.0, min(200.0, cameraDistance - Float(scrollDelta) * 0.5))
+        
+        // WASD keys to move target
+        let moveSpeed: Float = 0.5
+        if Keyboard.isKeyPressed(KeyCodes.w) {
+            targetPosition.z += moveSpeed  // W moves forward (closer)
+        }
+        if Keyboard.isKeyPressed(KeyCodes.s) {
+            targetPosition.z -= moveSpeed  // S moves backward (away)
+        }
+        if Keyboard.isKeyPressed(KeyCodes.a) {
+            targetPosition.x -= moveSpeed
+        }
+        if Keyboard.isKeyPressed(KeyCodes.d) {
+            targetPosition.x += moveSpeed
+        }
+        if Keyboard.isKeyPressed(KeyCodes.q) {
+            targetPosition.y -= moveSpeed
+        }
+        if Keyboard.isKeyPressed(KeyCodes.e) {
+            targetPosition.y += moveSpeed
+        }
+        
+        // Arrow keys for camera rotation
+        let yawSpeed: Float = 0.02
+        let pitchSpeed: Float = 0.02
+        
+        // Left/Right arrows: Camera yaw (left/right turn)
+        if Keyboard.isKeyPressed(KeyCodes.leftArrow) {
+            cameraRotationY -= yawSpeed
+        }
+        if Keyboard.isKeyPressed(KeyCodes.rightArrow) {
+            cameraRotationY += yawSpeed
+        }
+        
+        // Up/Down arrows: Camera pitch (look up/down)
+        if Keyboard.isKeyPressed(KeyCodes.upArrow) {
+            cameraRotationX = max(-Float.pi/2 + 0.1, min(Float.pi/2 - 0.1, cameraRotationX - pitchSpeed))
+        }
+        if Keyboard.isKeyPressed(KeyCodes.downArrow) {
+            cameraRotationX = max(-Float.pi/2 + 0.1, min(Float.pi/2 - 0.1, cameraRotationX + pitchSpeed))
+        }
+        
+        // Calculate camera position from spherical coordinates
+        let cameraX = targetPosition.x + cameraDistance * sin(cameraRotationX) * sin(cameraRotationY)
+        let cameraY = targetPosition.y + cameraDistance * cos(cameraRotationX)
+        let cameraZ = targetPosition.z + cameraDistance * sin(cameraRotationX) * cos(cameraRotationY)
+        let cameraPosition = SIMD3<Float>(cameraX, cameraY, cameraZ)
+        
+        let viewMatrix = Transform.look(eye: cameraPosition,
+                                        target: targetPosition,
+                                        up: SIMD3<Float>(x: 0, y: 1, z: 0))
+        #else
+        // Auto-rotating camera for iOS/tvOS
+        let cameraRotationRadians = Float(frameNumber) * 0.0025 + .pi
         let cameraRotationAxis = SIMD3<Float>(0, 1, 0)
         let cameraRotationMatrix = Transform.rotationMatrix(radians: cameraRotationRadians, axis: cameraRotationAxis)
         
         let viewMatrix = Transform.look(eye: SIMD3<Float>(x: 0, y: 18, z: -50),
                                         target: SIMD3<Float>(x: 0, y: 5, z: 0),
                                         up: SIMD3<Float>(x: 0, y: 1, z: 0))
-
         let rotatedViewMatrix = viewMatrix * cameraRotationMatrix
-        frameData.view_matrix = rotatedViewMatrix
+        #endif
+        
+        frameData.view_matrix = viewMatrix
         
         let templeScaleMatrix = Transform.scaleMatrix(SIMD3<Float>(0.1, 0.1, 0.1))
         
         let templeTranslationMatrix = Transform.translationMatrix(SIMD3<Float>(0, -10, 0))
         let templeModelMatrix = templeTranslationMatrix * templeScaleMatrix
         frameData.temple_model_matrix = templeModelMatrix
-        frameData.temple_modelview_matrix = rotatedViewMatrix * templeModelMatrix
+        frameData.temple_modelview_matrix = viewMatrix * templeModelMatrix
         frameData.temple_normal_matrix = Transform.normalMatrix(from: frameData.temple_modelview_matrix)
+        
+        // Handle +/- key input to adjust Samus scale (macOS only)
+        #if os(macOS)
+        let scaleSpeed: Float = 0.1
+        if Keyboard.isKeyPressed(KeyCodes.equal) {  // + key
+            samusScale += scaleSpeed
+        }
+        if Keyboard.isKeyPressed(KeyCodes.minus) {  // - key
+            samusScale = max(0.1, samusScale - scaleSpeed)  // Prevent negative or zero scale
+        }
+        #endif
+        
+        // Calculate Samus model matrices
+        // Position Samus at fixed ground level (y: 0) - does NOT move with camera
+        // Rotate Samus 180 degrees around Y axis to face the camera
+        let samusRotationMatrix = Transform.rotationMatrix(radians: .pi, axis: SIMD3<Float>(0, 1, 0))
+        let samusScaleMatrix = Transform.scaleMatrix(SIMD3<Float>(samusScale, samusScale, samusScale))
+        let samusTranslationMatrix = Transform.translationMatrix(SIMD3<Float>(0, 0, 0))  // Fixed at world origin, ground level
+        let samusModelMatrix = samusTranslationMatrix * samusRotationMatrix * samusScaleMatrix
+        frameData.samus_model_matrix = samusModelMatrix
+        frameData.samus_modelview_matrix = viewMatrix * samusModelMatrix
+        frameData.samus_normal_matrix = Transform.normalMatrix(from: frameData.samus_modelview_matrix)
         
         let skyRotation = Float(frameNumber) * 0.005 - .pi * 0.75
         let skyRotationAxis = SIMD3<Float>(0, 1, 0)
         let skyModelMatrix = Transform.rotationMatrix(radians: skyRotation, axis: skyRotationAxis)
+        #if os(macOS)
+        frameData.sky_modelview_matrix = viewMatrix * skyModelMatrix
+        #else
         frameData.sky_modelview_matrix = cameraRotationMatrix * skyModelMatrix
+        #endif
         
-        // Update directional light color
-        let sunColor = SIMD4<Float>(0.5, 0.5, 0.5, 1)
+        // Enhanced lighting for better visibility
+        let sunColor = SIMD4<Float>(1.2, 1.2, 1.1, 1)  // Brighter, slightly warm
         frameData.sun_color = sunColor
-        frameData.sun_specular_intensity = 1
+        frameData.sun_specular_intensity = 1.5  // Increased specular for more shine
         
         // Update sun direction in view space
         let sunModelPosition = SIMD4<Float>(-0.25, -0.5, 1, 0)
         let sunWorldPosition = skyModelMatrix * sunModelPosition
         let sunWorldDirection = -sunWorldPosition
         
-        frameData.sun_eye_direction = rotatedViewMatrix * sunWorldDirection
+        frameData.sun_eye_direction = viewMatrix * sunWorldDirection
         
         let directionalLightUpVector = normalize((skyModelMatrix * SIMD4<Float>(0, 1, 1, 1)).xyz)
         let shadowViewMatrix = Transform.look(eye: sunWorldDirection.xyz / 10, target: .zero, up: directionalLightUpVector)
         let shadowModelViewMatrix = shadowViewMatrix * templeModelMatrix
         frameData.shadow_mvp_matrix = shadowProjectionMatrix * shadowModelViewMatrix
+        
+        // Calculate Samus shadow MVP
+        let samusShadowModelViewMatrix = shadowViewMatrix * samusModelMatrix
+        frameData.samus_shadow_mvp_matrix = shadowProjectionMatrix * samusShadowModelViewMatrix
         
         // When calculating texture coordinates to sample from shadow map, flip the y/t coordinate and
         // convert from the [-1, 1] range of clip coordinates to [0, 1] range of
@@ -482,6 +633,7 @@ class Scene {
         let shadowTransform = shadowTranslate * shadowScale
         
         frameData.shadow_mvp_xform_matrix = shadowTransform * frameData.shadow_mvp_matrix
+        frameData.samus_shadow_mvp_xform_matrix = shadowTransform * frameData.samus_shadow_mvp_matrix
         
         frameData.fairy_size = 0.4
         

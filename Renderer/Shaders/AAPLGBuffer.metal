@@ -65,6 +65,34 @@ vertex ColorInOut gbuffer_vertex(DescriptorDefinedVertex   in         [[ stage_i
     return out;
 }
 
+vertex ColorInOut gbuffer_samus_vertex(DescriptorDefinedVertex   in         [[ stage_in ]],
+                                       constant AAPLFrameData  & frameData  [[ buffer(AAPLBufferFrameData) ]])
+{
+    ColorInOut out;
+    
+    float4 model_position = float4(in.position, 1.0);
+    // Make position a float4 to perform 4x4 matrix math on it
+    float4 eye_position = frameData.samus_modelview_matrix * model_position;
+    out.position = frameData.projection_matrix * eye_position;
+    out.tex_coord = in.tex_coord;
+    
+#if USE_EYE_DEPTH
+    out.eye_position = eye_position.xyz;
+#endif
+
+    // Rotate tangents, bitangents, and normals by the normal matrix
+    half3x3 normalMatrix = half3x3(frameData.samus_normal_matrix);
+    
+    out.shadow_coord = (frameData.samus_shadow_mvp_xform_matrix * model_position ).xyz;
+    
+    // Calculate tangent, bitangent and normal in eye's space
+    out.tangent = normalize(normalMatrix * in.tangent);
+    out.bitangent = -normalize(normalMatrix * in.bitangent);
+    out.normal = normalize(normalMatrix * in.normal);
+
+    return out;
+}
+
 fragment GBufferData gbuffer_fragment(ColorInOut               in           [[ stage_in ]],
                                       constant AAPLFrameData & frameData    [[ buffer(AAPLBufferFrameData) ]],
                                       texture2d<half>          baseColorMap [[ texture(AAPLTextureIndexBaseColor) ]],
@@ -79,6 +107,65 @@ fragment GBufferData gbuffer_fragment(ColorInOut               in           [[ s
     half4 base_color_sample = baseColorMap.sample(linearSampler, in.tex_coord.xy);
     half4 normal_sample = normalMap.sample(linearSampler, in.tex_coord.xy);
     half specular_contrib = specularMap.sample(linearSampler, in.tex_coord.xy).r;
+    
+    // Fill in on-chip geometry buffer data
+    GBufferData gBuffer;
+    
+    // Calculate normal in eye space
+    half3 tangent_normal = normalize((normal_sample.xyz * 2.0) - 1.0);
+
+    half3 eye_normal = (tangent_normal.x * in.tangent +
+                        tangent_normal.y * in.bitangent +
+                        tangent_normal.z * in.normal);
+    
+    eye_normal = normalize(eye_normal);
+    
+    constexpr sampler shadowSampler(coord::normalized,
+                                    filter::linear,
+                                    mip_filter::none,
+                                    address::clamp_to_edge,
+                                    compare_func::less);
+    
+    // Compare the depth value in the shadow map to the depth value of the fragment in the sun's.
+    // frame of reference.  If the sample is occluded, it will be zero.
+    float shadow_sample = shadowMap.sample_compare(shadowSampler, in.shadow_coord.xy, in.shadow_coord.z);
+    
+    // Store shadow with albedo in unused fourth channel
+    gBuffer.albedo_specular = half4(base_color_sample.xyz, specular_contrib);
+    
+    // Store the specular contribution with the normal in unused fourth channel.
+    gBuffer.normal_shadow = half4(eye_normal.xyz, shadow_sample);
+    
+#if USE_EYE_DEPTH
+    gBuffer.depth = in.eye_position.z;
+#else
+    gBuffer.depth = in.position.z;
+#endif
+    
+    return gBuffer;
+}
+
+// Samus-specific fragment shader with reduced specular for plastic-like appearance
+fragment GBufferData gbuffer_samus_fragment(ColorInOut               in           [[ stage_in ]],
+                                      constant AAPLFrameData & frameData    [[ buffer(AAPLBufferFrameData) ]],
+                                      texture2d<half>          baseColorMap [[ texture(AAPLTextureIndexBaseColor) ]],
+                                      texture2d<half>          normalMap    [[ texture(AAPLTextureIndexNormal) ]],
+                                      texture2d<half>          specularMap  [[ texture(AAPLTextureIndexSpecular) ]],
+                                      depth2d<float>           shadowMap    [[ texture(AAPLTextureIndexShadow) ]])
+{
+    constexpr sampler linearSampler(mip_filter::linear,
+                                    mag_filter::linear,
+                                    min_filter::linear);
+    
+    half4 base_color_sample = baseColorMap.sample(linearSampler, in.tex_coord.xy);
+    half4 normal_sample = normalMap.sample(linearSampler, in.tex_coord.xy);
+    half specular_contrib = specularMap.sample(linearSampler, in.tex_coord.xy).r;
+    
+    // Reduce specular for plastic-like appearance (multiply by 0.2 for less shininess)
+    specular_contrib *= 0.2;
+    
+    // Brighten the base color slightly for lighter appearance
+    base_color_sample.rgb = min(half3(1.0), base_color_sample.rgb * 1.2);
     
     // Fill in on-chip geometry buffer data
     GBufferData gBuffer;

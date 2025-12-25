@@ -102,13 +102,17 @@ deferred_directional_lighting_fragment_common(QuadInOut                in,
     // Shadow Contribution
     half shadowSample = normal_shadow.w;
 
-    // Lighten the shadow to account for some ambience
-    shadowSample += .1h;
+    // Lighten the shadow to account for ambient lighting (increased for better visibility)
+    shadowSample += .25h;
 
     // Account for values greater than 1.0 (after lightening shadow)
     shadowSample = saturate(shadowSample);
 
     color *= shadowSample;
+    
+    // Add ambient lighting for better overall visibility
+    half3 ambient = albedo_specular.xyz * 0.3h;
+    color += ambient;
 
     return half4(color, 1);
 }

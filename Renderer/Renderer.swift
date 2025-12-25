@@ -148,6 +148,7 @@ class Renderer: NSObject {
     
     func encodeGBufferStage(using renderEncoder: MTLRenderCommandEncoder) {
         encodeStage(using: renderEncoder, label: "GBuffer Generation Stage") {
+            // Render Temple
             renderEncoder.setRenderPipelineState(pipelineStates.gBufferGeneration)
             renderEncoder.setDepthStencilState(depthStencilStates.gBufferGeneration)
             renderEncoder.setCullMode(.back)
@@ -156,7 +157,22 @@ class Renderer: NSObject {
             renderEncoder.setFragmentBuffer(scene.frameData, offset: 0, index: Int(AAPLBufferFrameData.rawValue))
             renderEncoder.setFragmentTexture(scene.shadowMap, index: Int(AAPLTextureIndexShadow.rawValue))
             
-            renderEncoder.draw(meshes: scene.meshes)
+            // TEMPORARILY COMMENT OUT TEMPLE TO SEE SAMUS
+            // renderEncoder.draw(meshes: scene.meshes)
+            
+            // Render Samus
+            if !scene.samusMeshes.isEmpty {
+                renderEncoder.setRenderPipelineState(pipelineStates.samusGBufferGeneration)
+                renderEncoder.setDepthStencilState(depthStencilStates.gBufferGeneration)
+                renderEncoder.setCullMode(.back)
+                renderEncoder.setStencilReferenceValue(128)
+                renderEncoder.setVertexBuffer(scene.frameData, offset: 0, index: Int(AAPLBufferFrameData.rawValue))
+                renderEncoder.setFragmentBuffer(scene.frameData, offset: 0, index: Int(AAPLBufferFrameData.rawValue))
+                renderEncoder.setFragmentTexture(scene.shadowMap, index: Int(AAPLTextureIndexShadow.rawValue))
+                renderEncoder.draw(meshes: scene.samusMeshes)
+            } else {
+                print("WARNING: Samus meshes are empty!")
+            }
         }
     }
     
@@ -318,6 +334,7 @@ class Renderer: NSObject {
                    label: "Shadow Map Pass") { renderEncoder in
                     
                     encodeStage(using: renderEncoder, label: "Shadow Generation Stage") {
+                        // Render Temple shadows
                         renderEncoder.setRenderPipelineState(pipelineStates.shadowGeneration)
                         renderEncoder.setDepthStencilState(depthStencilStates.shadowGeneration)
                         renderEncoder.setCullMode(.back)
@@ -325,7 +342,14 @@ class Renderer: NSObject {
                         renderEncoder.setVertexBuffer(scene.frameData, offset: 0, index: Int(AAPLBufferFrameData.rawValue))
                         
                         // The Shadow Command does not need mesh materials.
-                        renderEncoder.draw(meshes: scene.meshes, requiresMaterials: false)
+                        // TEMPORARILY COMMENT OUT TEMPLE SHADOWS
+                        // renderEncoder.draw(meshes: scene.meshes, requiresMaterials: false)
+                        
+                        // Render Samus shadows
+                        if !scene.samusMeshes.isEmpty {
+                            renderEncoder.setRenderPipelineState(pipelineStates.samusShadowGeneration)
+                            renderEncoder.draw(meshes: scene.samusMeshes, requiresMaterials: false)
+                        }
                     }
         }
     }

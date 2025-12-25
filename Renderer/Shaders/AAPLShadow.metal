@@ -24,3 +24,15 @@ vertex ShadowOutput shadow_vertex(const device AAPLShadowVertex * positions [[ b
 
     return out;
 }
+
+vertex ShadowOutput shadow_samus_vertex(const device AAPLShadowVertex * positions [[ buffer(AAPLBufferIndexMeshPositions) ]],
+                                        constant     AAPLFrameData    & frameData [[ buffer(AAPLBufferFrameData) ]],
+                                        uint                            vid       [[ vertex_id ]])
+{
+    ShadowOutput out;
+
+    // Use Samus shadow MVP matrix
+    out.position = frameData.samus_shadow_mvp_matrix * float4(positions[vid].position, 1.0);
+
+    return out;
+}

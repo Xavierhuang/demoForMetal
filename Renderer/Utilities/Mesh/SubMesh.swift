@@ -23,11 +23,13 @@ struct SubMesh {
     
     init(modelIOSubmesh: MDLSubmesh,
          metalKitSubmesh: MTKSubmesh,
-         textureLoader: MTKTextureLoader) {
+         textureLoader: MTKTextureLoader,
+         device: MTLDevice,
+         modelURL: URL? = nil) {
         self.metalKitSubmesh = metalKitSubmesh
         
         if let mdlMaterial = modelIOSubmesh.material {
-            material = Material(mdlMaterial, textureLoader: textureLoader)
+            material = Material(mdlMaterial, textureLoader: textureLoader, device: device, modelURL: modelURL)
         }
         
     }

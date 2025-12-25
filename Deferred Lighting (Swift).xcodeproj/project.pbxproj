@@ -99,6 +99,18 @@
 		40E37B8724FD5BA7009E440B /* GBufferTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40E37B8624FD5BA7009E440B /* GBufferTextures.swift */; };
 		40E37B8824FD5BA7009E440B /* GBufferTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40E37B8624FD5BA7009E440B /* GBufferTextures.swift */; };
 		40E37B8924FD5BA7009E440B /* GBufferTextures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40E37B8624FD5BA7009E440B /* GBufferTextures.swift */; };
+		6A898CBE2EFDEF56008FB801 /* samus 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBC2EFDEF56008FB801 /* samus 2.png */; };
+		6A898CBF2EFDEF56008FB801 /* samus_N 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBD2EFDEF56008FB801 /* samus_N 2.png */; };
+		6A898CC02EFDEF56008FB801 /* samus 2.obj in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBB2EFDEF56008FB801 /* samus 2.obj */; };
+		6A898CC12EFDEF56008FB801 /* samus 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBC2EFDEF56008FB801 /* samus 2.png */; };
+		6A898CC22EFDEF56008FB801 /* samus_N 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBD2EFDEF56008FB801 /* samus_N 2.png */; };
+		6A898CC32EFDEF56008FB801 /* samus 2.obj in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBB2EFDEF56008FB801 /* samus 2.obj */; };
+		6A898CC42EFDEF56008FB801 /* samus 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBC2EFDEF56008FB801 /* samus 2.png */; };
+		6A898CC52EFDEF56008FB801 /* samus_N 2.png in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBD2EFDEF56008FB801 /* samus_N 2.png */; };
+		6A898CC62EFDEF56008FB801 /* samus 2.obj in Resources */ = {isa = PBXBuildFile; fileRef = 6A898CBB2EFDEF56008FB801 /* samus 2.obj */; };
+		6A898D3E2EFDF782008FB801 /* Keyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A898D302EFDEFA4008FB801 /* Keyboard.swift */; };
+		6A898D3F2EFDF7C7008FB801 /* KeyCodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A898D2F2EFDEFA4008FB801 /* KeyCodes.swift */; };
+		6A898D402EFDFD72008FB801 /* Mouse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A898D312EFDEFA4008FB801 /* Mouse.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -159,9 +171,94 @@
 		37F3405E24461C6B00F89254 /* BridgingHeader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BridgingHeader.h; sourceTree = "<group>"; };
 		40E37B7624FCC4D2009E440B /* Catalog.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Catalog.xcassets; sourceTree = "<group>"; };
 		40E37B8624FD5BA7009E440B /* GBufferTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GBufferTextures.swift; sourceTree = "<group>"; };
-		A1E7A6A4097AA9353AB0B5DC /* SampleCode.xcconfig */ = {isa = PBXFileReference; name = SampleCode.xcconfig; path = Configuration/SampleCode.xcconfig; sourceTree = "<group>"; };
+		6A898CBB2EFDEF56008FB801 /* samus 2.obj */ = {isa = PBXFileReference; lastKnownFileType = text; path = "samus 2.obj"; sourceTree = "<group>"; };
+		6A898CBC2EFDEF56008FB801 /* samus 2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samus 2.png"; sourceTree = "<group>"; };
+		6A898CBD2EFDEF56008FB801 /* samus_N 2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "samus_N 2.png"; sourceTree = "<group>"; };
+		6A898CC72EFDEFA4008FB801 /* Transform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transform.swift; sourceTree = "<group>"; };
+		6A898CC82EFDEFA4008FB801 /* GameObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameObject.swift; sourceTree = "<group>"; };
+		6A898CC92EFDEFA4008FB801 /* ModelConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelConstants.swift; sourceTree = "<group>"; };
+		6A898CCA2EFDEFA4008FB801 /* Renderable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Renderable.swift; sourceTree = "<group>"; };
+		6A898CCB2EFDEFA4008FB801 /* Updatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Updatable.swift; sourceTree = "<group>"; };
+		6A898CCC2EFDEFA4008FB801 /* EarlyUpdatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarlyUpdatable.swift; sourceTree = "<group>"; };
+		6A898CCD2EFDEFA4008FB801 /* LateUpdatable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LateUpdatable.swift; sourceTree = "<group>"; };
+		6A898CCF2EFDEFA4008FB801 /* Component.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Component.swift; sourceTree = "<group>"; };
+		6A898CD02EFDEFA4008FB801 /* Light.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Light.swift; sourceTree = "<group>"; };
+		6A898CD22EFDEFA4008FB801 /* Camera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Camera.swift; sourceTree = "<group>"; };
+		6A898CD42EFDEFA4008FB801 /* MeshRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshRenderer.swift; sourceTree = "<group>"; };
+		6A898CD72EFDEFA4008FB801 /* Scene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scene.swift; sourceTree = "<group>"; };
+		6A898CD82EFDEFA4008FB801 /* SceneConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneConstants.swift; sourceTree = "<group>"; };
+		6A898CDB2EFDEFA4008FB801 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		6A898CDC2EFDEFA4008FB801 /* ClearColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearColors.swift; sourceTree = "<group>"; };
+		6A898CDE2EFDEFA4008FB801 /* Matrices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Matrices.swift; sourceTree = "<group>"; };
+		6A898CE02EFDEFA4008FB801 /* Float.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Float.swift; sourceTree = "<group>"; };
+		6A898CE12EFDEFA4008FB801 /* Int.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int.swift; sourceTree = "<group>"; };
+		6A898CE22EFDEFA4008FB801 /* Sizeable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sizeable.swift; sourceTree = "<group>"; };
+		6A898CE42EFDEFA4008FB801 /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		6A898CE52EFDEFA4008FB801 /* Time.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Time.swift; sourceTree = "<group>"; };
+		6A898CE72EFDEFA4008FB801 /* Graphics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Graphics.swift; sourceTree = "<group>"; };
+		6A898CE82EFDEFA4008FB801 /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		6A898CE92EFDEFA4008FB801 /* TextureReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureReference.swift; sourceTree = "<group>"; };
+		6A898CEA2EFDEFA4008FB801 /* TextureLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureLoader.swift; sourceTree = "<group>"; };
+		6A898CEC2EFDEFA4008FB801 /* RenderPipelineDescriptor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderPipelineDescriptor.swift; sourceTree = "<group>"; };
+		6A898CED2EFDEFA4008FB801 /* RenderPipelineState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderPipelineState.swift; sourceTree = "<group>"; };
+		6A898CF02EFDEFA4008FB801 /* LightData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightData.swift; sourceTree = "<group>"; };
+		6A898CF22EFDEFA4008FB801 /* SceneManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneManager.swift; sourceTree = "<group>"; };
+		6A898CF32EFDEFA4008FB801 /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
+		6A898CF42EFDEFA4008FB801 /* LIghtManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LIghtManager.swift; sourceTree = "<group>"; };
+		6A898CF62EFDEFA4008FB801 /* Cache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cache.swift; sourceTree = "<group>"; };
+		6A898CF72EFDEFA4008FB801 /* MeshCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshCache.swift; sourceTree = "<group>"; };
+		6A898CF92EFDEFA4008FB801 /* VertexShaderCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VertexShaderCache.swift; sourceTree = "<group>"; };
+		6A898CFA2EFDEFA4008FB801 /* FragmentShaderChache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FragmentShaderChache.swift; sourceTree = "<group>"; };
+		6A898CFC2EFDEFA4008FB801 /* RenderPipelineDescriptorCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderPipelineDescriptorCache.swift; sourceTree = "<group>"; };
+		6A898CFD2EFDEFA4008FB801 /* RenderPipelineStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderPipelineStateCache.swift; sourceTree = "<group>"; };
+		6A898CFE2EFDEFA4008FB801 /* VertexDescriptorCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VertexDescriptorCache.swift; sourceTree = "<group>"; };
+		6A898CFF2EFDEFA4008FB801 /* DepthStencilStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthStencilStateCache.swift; sourceTree = "<group>"; };
+		6A898D002EFDEFA4008FB801 /* TextureCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureCache.swift; sourceTree = "<group>"; };
+		6A898D012EFDEFA4008FB801 /* SamplerStateCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamplerStateCache.swift; sourceTree = "<group>"; };
+		6A898D042EFDEFA4008FB801 /* Material.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Material.swift; sourceTree = "<group>"; };
+		6A898D052EFDEFA4008FB801 /* MaterialData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MaterialData.swift; sourceTree = "<group>"; };
+		6A898D062EFDEFA4008FB801 /* VertexColorMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VertexColorMaterial.swift; sourceTree = "<group>"; };
+		6A898D072EFDEFA4008FB801 /* FillColorMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FillColorMaterial.swift; sourceTree = "<group>"; };
+		6A898D082EFDEFA4008FB801 /* TextureSampleMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureSampleMaterial.swift; sourceTree = "<group>"; };
+		6A898D092EFDEFA4008FB801 /* LitTextureSampleMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LitTextureSampleMaterial.swift; sourceTree = "<group>"; };
+		6A898D0A2EFDEFA4008FB801 /* UVsMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UVsMaterial.swift; sourceTree = "<group>"; };
+		6A898D0B2EFDEFA4008FB801 /* PBRMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBRMaterial.swift; sourceTree = "<group>"; };
+		6A898D0C2EFDEFA4008FB801 /* PBRTextureMaterial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PBRTextureMaterial.swift; sourceTree = "<group>"; };
+		6A898D0F2EFDEFA4008FB801 /* Shader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shader.swift; sourceTree = "<group>"; };
+		6A898D102EFDEFA4008FB801 /* VertexFunctionNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VertexFunctionNames.swift; sourceTree = "<group>"; };
+		6A898D112EFDEFA4008FB801 /* FragmentFunctionNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FragmentFunctionNames.swift; sourceTree = "<group>"; };
+		6A898D132EFDEFA4008FB801 /* Structs.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Structs.metal; sourceTree = "<group>"; };
+		6A898D142EFDEFA4008FB801 /* BasicVertexShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = BasicVertexShader.metal; sourceTree = "<group>"; };
+		6A898D162EFDEFA4008FB801 /* VertexColorFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = VertexColorFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D172EFDEFA4008FB801 /* FillColorFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = FillColorFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D182EFDEFA4008FB801 /* UVsFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = UVsFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D192EFDEFA4008FB801 /* TextureSampleFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = TextureSampleFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D1B2EFDEFA4008FB801 /* LitTextureSampleFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = LitTextureSampleFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D1C2EFDEFA4008FB801 /* PBRFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PBRFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D1D2EFDEFA4008FB801 /* PBRTextureFragmentShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = PBRTextureFragmentShader.metal; sourceTree = "<group>"; };
+		6A898D222EFDEFA4008FB801 /* Vertex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vertex.swift; sourceTree = "<group>"; };
+		6A898D232EFDEFA4008FB801 /* Mesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mesh.swift; sourceTree = "<group>"; };
+		6A898D242EFDEFA4008FB801 /* MeshReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshReference.swift; sourceTree = "<group>"; };
+		6A898D252EFDEFA4008FB801 /* BuiltInMeshReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInMeshReference.swift; sourceTree = "<group>"; };
+		6A898D262EFDEFA4008FB801 /* ModelMeshReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelMeshReference.swift; sourceTree = "<group>"; };
+		6A898D272EFDEFA4008FB801 /* ModelMeshLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelMeshLoader.swift; sourceTree = "<group>"; };
+		6A898D292EFDEFA4008FB801 /* TriangleMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TriangleMesh.swift; sourceTree = "<group>"; };
+		6A898D2A2EFDEFA4008FB801 /* QuadMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadMesh.swift; sourceTree = "<group>"; };
+		6A898D2B2EFDEFA4008FB801 /* CubeMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CubeMesh.swift; sourceTree = "<group>"; };
+		6A898D2E2EFDEFA4008FB801 /* GameViewInputExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewInputExtension.swift; sourceTree = "<group>"; };
+		6A898D2F2EFDEFA4008FB801 /* KeyCodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCodes.swift; sourceTree = "<group>"; };
+		6A898D302EFDEFA4008FB801 /* Keyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keyboard.swift; sourceTree = "<group>"; };
+		6A898D312EFDEFA4008FB801 /* Mouse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mouse.swift; sourceTree = "<group>"; };
+		6A898D332EFDEFA4008FB801 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
+		6A898D342EFDEFA4008FB801 /* GameViewRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewRenderer.swift; sourceTree = "<group>"; };
+		6A898D352EFDEFA4008FB801 /* Main.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Main.storyboard; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		6A898D382EFDEFA4008FB801 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6A898D392EFDEFA4008FB801 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		6A898D3A2EFDEFA4008FB801 /* Game_Engine.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Game_Engine.entitlements; sourceTree = "<group>"; };
+		6A898D3B2EFDEFA4008FB801 /* Game_Engine.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Game_Engine.xcdatamodel; sourceTree = "<group>"; };
+		A1E7A6A4097AA9353AB0B5DC /* SampleCode.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = SampleCode.xcconfig; path = Configuration/SampleCode.xcconfig; sourceTree = "<group>"; };
 		A8CFC12E9A182292996A5F1A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		B2A7D0403C1F300F4FF04525 /* LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE.txt; sourceTree = "<group>"; };
+		B2A7D0403C1F300F4FF04525 /* LICENSE.txt */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -224,6 +321,9 @@
 		37BC7E6E2460C09900841DB4 /* Meshes */ = {
 			isa = PBXGroup;
 			children = (
+				6A898CBB2EFDEF56008FB801 /* samus 2.obj */,
+				6A898CBC2EFDEF56008FB801 /* samus 2.png */,
+				6A898CBD2EFDEF56008FB801 /* samus_N 2.png */,
 				37BC7E6F2460C09900841DB4 /* Temple.obj */,
 				37BC7E702460C09900841DB4 /* Temple.mtl */,
 			);
@@ -233,6 +333,18 @@
 		37F33E86243EC86A00F89254 = {
 			isa = PBXGroup;
 			children = (
+				6A898CDA2EFDEFA4008FB801 /* Entities */,
+				6A898CE62EFDEFA4008FB801 /* Core */,
+				6A898CEF2EFDEFA4008FB801 /* Graphics */,
+				6A898CF12EFDEFA4008FB801 /* Lighting */,
+				6A898CF52EFDEFA4008FB801 /* Managers */,
+				6A898D032EFDEFA4008FB801 /* Caches */,
+				6A898D0E2EFDEFA4008FB801 /* Material */,
+				6A898D212EFDEFA4008FB801 /* Shader */,
+				6A898D2D2EFDEFA4008FB801 /* Mesh */,
+				6A898D322EFDEFA4008FB801 /* Input */,
+				6A898D372EFDEFA4008FB801 /* Display */,
+				6A898D3D2EFDEFA4008FB801 /* Other Files */,
 				A8CFC12E9A182292996A5F1A /* README.md */,
 				37F33F53243EDA0400F89254 /* Renderer */,
 				37F33E8B243EC86B00F89254 /* Assets */,
@@ -336,6 +448,356 @@
 				37F33F88243FA3D300F89254 /* AAPLSkybox.metal */,
 			);
 			path = Shaders;
+			sourceTree = "<group>";
+		};
+		6A898CCE2EFDEFA4008FB801 /* Protocols */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CCA2EFDEFA4008FB801 /* Renderable.swift */,
+				6A898CCB2EFDEFA4008FB801 /* Updatable.swift */,
+				6A898CCC2EFDEFA4008FB801 /* EarlyUpdatable.swift */,
+				6A898CCD2EFDEFA4008FB801 /* LateUpdatable.swift */,
+			);
+			path = Protocols;
+			sourceTree = "<group>";
+		};
+		6A898CD12EFDEFA4008FB801 /* Light */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CD02EFDEFA4008FB801 /* Light.swift */,
+			);
+			path = Light;
+			sourceTree = "<group>";
+		};
+		6A898CD32EFDEFA4008FB801 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CD22EFDEFA4008FB801 /* Camera.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+		6A898CD52EFDEFA4008FB801 /* MeshRenderer */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CD42EFDEFA4008FB801 /* MeshRenderer.swift */,
+			);
+			path = MeshRenderer;
+			sourceTree = "<group>";
+		};
+		6A898CD62EFDEFA4008FB801 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CCF2EFDEFA4008FB801 /* Component.swift */,
+				6A898CD12EFDEFA4008FB801 /* Light */,
+				6A898CD32EFDEFA4008FB801 /* Camera */,
+				6A898CD52EFDEFA4008FB801 /* MeshRenderer */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		6A898CD92EFDEFA4008FB801 /* Scene */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CD72EFDEFA4008FB801 /* Scene.swift */,
+				6A898CD82EFDEFA4008FB801 /* SceneConstants.swift */,
+			);
+			path = Scene;
+			sourceTree = "<group>";
+		};
+		6A898CDA2EFDEFA4008FB801 /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CC72EFDEFA4008FB801 /* Transform.swift */,
+				6A898CC82EFDEFA4008FB801 /* GameObject.swift */,
+				6A898CC92EFDEFA4008FB801 /* ModelConstants.swift */,
+				6A898CCE2EFDEFA4008FB801 /* Protocols */,
+				6A898CD62EFDEFA4008FB801 /* Components */,
+				6A898CD92EFDEFA4008FB801 /* Scene */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
+		6A898CDD2EFDEFA4008FB801 /* Preferences */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CDB2EFDEFA4008FB801 /* Preferences.swift */,
+				6A898CDC2EFDEFA4008FB801 /* ClearColors.swift */,
+			);
+			path = Preferences;
+			sourceTree = "<group>";
+		};
+		6A898CDF2EFDEFA4008FB801 /* Math */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CDE2EFDEFA4008FB801 /* Matrices.swift */,
+			);
+			path = Math;
+			sourceTree = "<group>";
+		};
+		6A898CE32EFDEFA4008FB801 /* Types */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CE02EFDEFA4008FB801 /* Float.swift */,
+				6A898CE12EFDEFA4008FB801 /* Int.swift */,
+				6A898CE22EFDEFA4008FB801 /* Sizeable.swift */,
+			);
+			path = Types;
+			sourceTree = "<group>";
+		};
+		6A898CE62EFDEFA4008FB801 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CDD2EFDEFA4008FB801 /* Preferences */,
+				6A898CDF2EFDEFA4008FB801 /* Math */,
+				6A898CE32EFDEFA4008FB801 /* Types */,
+				6A898CE42EFDEFA4008FB801 /* Engine.swift */,
+				6A898CE52EFDEFA4008FB801 /* Time.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		6A898CEB2EFDEFA4008FB801 /* Textures */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CE92EFDEFA4008FB801 /* TextureReference.swift */,
+				6A898CEA2EFDEFA4008FB801 /* TextureLoader.swift */,
+			);
+			path = Textures;
+			sourceTree = "<group>";
+		};
+		6A898CEE2EFDEFA4008FB801 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CEC2EFDEFA4008FB801 /* RenderPipelineDescriptor.swift */,
+				6A898CED2EFDEFA4008FB801 /* RenderPipelineState.swift */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		6A898CEF2EFDEFA4008FB801 /* Graphics */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CE72EFDEFA4008FB801 /* Graphics.swift */,
+				6A898CE82EFDEFA4008FB801 /* Colors.swift */,
+				6A898CEB2EFDEFA4008FB801 /* Textures */,
+				6A898CEE2EFDEFA4008FB801 /* Rendering */,
+			);
+			path = Graphics;
+			sourceTree = "<group>";
+		};
+		6A898CF12EFDEFA4008FB801 /* Lighting */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CF02EFDEFA4008FB801 /* LightData.swift */,
+			);
+			path = Lighting;
+			sourceTree = "<group>";
+		};
+		6A898CF52EFDEFA4008FB801 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CF22EFDEFA4008FB801 /* SceneManager.swift */,
+				6A898CF32EFDEFA4008FB801 /* CameraManager.swift */,
+				6A898CF42EFDEFA4008FB801 /* LIghtManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		6A898CF82EFDEFA4008FB801 /* Mesh */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CF72EFDEFA4008FB801 /* MeshCache.swift */,
+			);
+			path = Mesh;
+			sourceTree = "<group>";
+		};
+		6A898CFB2EFDEFA4008FB801 /* Shader */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CF92EFDEFA4008FB801 /* VertexShaderCache.swift */,
+				6A898CFA2EFDEFA4008FB801 /* FragmentShaderChache.swift */,
+			);
+			path = Shader;
+			sourceTree = "<group>";
+		};
+		6A898D022EFDEFA4008FB801 /* Texture */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D002EFDEFA4008FB801 /* TextureCache.swift */,
+				6A898D012EFDEFA4008FB801 /* SamplerStateCache.swift */,
+			);
+			path = Texture;
+			sourceTree = "<group>";
+		};
+		6A898D032EFDEFA4008FB801 /* Caches */ = {
+			isa = PBXGroup;
+			children = (
+				6A898CF62EFDEFA4008FB801 /* Cache.swift */,
+				6A898CF82EFDEFA4008FB801 /* Mesh */,
+				6A898CFB2EFDEFA4008FB801 /* Shader */,
+				6A898CFC2EFDEFA4008FB801 /* RenderPipelineDescriptorCache.swift */,
+				6A898CFD2EFDEFA4008FB801 /* RenderPipelineStateCache.swift */,
+				6A898CFE2EFDEFA4008FB801 /* VertexDescriptorCache.swift */,
+				6A898CFF2EFDEFA4008FB801 /* DepthStencilStateCache.swift */,
+				6A898D022EFDEFA4008FB801 /* Texture */,
+			);
+			path = Caches;
+			sourceTree = "<group>";
+		};
+		6A898D0D2EFDEFA4008FB801 /* Builtin Materials */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D062EFDEFA4008FB801 /* VertexColorMaterial.swift */,
+				6A898D072EFDEFA4008FB801 /* FillColorMaterial.swift */,
+				6A898D082EFDEFA4008FB801 /* TextureSampleMaterial.swift */,
+				6A898D092EFDEFA4008FB801 /* LitTextureSampleMaterial.swift */,
+				6A898D0A2EFDEFA4008FB801 /* UVsMaterial.swift */,
+				6A898D0B2EFDEFA4008FB801 /* PBRMaterial.swift */,
+				6A898D0C2EFDEFA4008FB801 /* PBRTextureMaterial.swift */,
+			);
+			path = "Builtin Materials";
+			sourceTree = "<group>";
+		};
+		6A898D0E2EFDEFA4008FB801 /* Material */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D042EFDEFA4008FB801 /* Material.swift */,
+				6A898D052EFDEFA4008FB801 /* MaterialData.swift */,
+				6A898D0D2EFDEFA4008FB801 /* Builtin Materials */,
+			);
+			path = Material;
+			sourceTree = "<group>";
+		};
+		6A898D122EFDEFA4008FB801 /* Function Names */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D102EFDEFA4008FB801 /* VertexFunctionNames.swift */,
+				6A898D112EFDEFA4008FB801 /* FragmentFunctionNames.swift */,
+			);
+			path = "Function Names";
+			sourceTree = "<group>";
+		};
+		6A898D152EFDEFA4008FB801 /* Vertex */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D142EFDEFA4008FB801 /* BasicVertexShader.metal */,
+			);
+			path = Vertex;
+			sourceTree = "<group>";
+		};
+		6A898D1A2EFDEFA4008FB801 /* Unlit */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D162EFDEFA4008FB801 /* VertexColorFragmentShader.metal */,
+				6A898D172EFDEFA4008FB801 /* FillColorFragmentShader.metal */,
+				6A898D182EFDEFA4008FB801 /* UVsFragmentShader.metal */,
+				6A898D192EFDEFA4008FB801 /* TextureSampleFragmentShader.metal */,
+			);
+			path = Unlit;
+			sourceTree = "<group>";
+		};
+		6A898D1E2EFDEFA4008FB801 /* Lit */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D1B2EFDEFA4008FB801 /* LitTextureSampleFragmentShader.metal */,
+				6A898D1C2EFDEFA4008FB801 /* PBRFragmentShader.metal */,
+				6A898D1D2EFDEFA4008FB801 /* PBRTextureFragmentShader.metal */,
+			);
+			path = Lit;
+			sourceTree = "<group>";
+		};
+		6A898D1F2EFDEFA4008FB801 /* Fragment */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D1A2EFDEFA4008FB801 /* Unlit */,
+				6A898D1E2EFDEFA4008FB801 /* Lit */,
+			);
+			path = Fragment;
+			sourceTree = "<group>";
+		};
+		6A898D202EFDEFA4008FB801 /* Metal */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D132EFDEFA4008FB801 /* Structs.metal */,
+				6A898D152EFDEFA4008FB801 /* Vertex */,
+				6A898D1F2EFDEFA4008FB801 /* Fragment */,
+			);
+			path = Metal;
+			sourceTree = "<group>";
+		};
+		6A898D212EFDEFA4008FB801 /* Shader */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D0F2EFDEFA4008FB801 /* Shader.swift */,
+				6A898D122EFDEFA4008FB801 /* Function Names */,
+				6A898D202EFDEFA4008FB801 /* Metal */,
+			);
+			path = Shader;
+			sourceTree = "<group>";
+		};
+		6A898D282EFDEFA4008FB801 /* Loader */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D242EFDEFA4008FB801 /* MeshReference.swift */,
+				6A898D252EFDEFA4008FB801 /* BuiltInMeshReference.swift */,
+				6A898D262EFDEFA4008FB801 /* ModelMeshReference.swift */,
+				6A898D272EFDEFA4008FB801 /* ModelMeshLoader.swift */,
+			);
+			path = Loader;
+			sourceTree = "<group>";
+		};
+		6A898D2C2EFDEFA4008FB801 /* Builtin Meshes */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D292EFDEFA4008FB801 /* TriangleMesh.swift */,
+				6A898D2A2EFDEFA4008FB801 /* QuadMesh.swift */,
+				6A898D2B2EFDEFA4008FB801 /* CubeMesh.swift */,
+			);
+			path = "Builtin Meshes";
+			sourceTree = "<group>";
+		};
+		6A898D2D2EFDEFA4008FB801 /* Mesh */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D222EFDEFA4008FB801 /* Vertex.swift */,
+				6A898D232EFDEFA4008FB801 /* Mesh.swift */,
+				6A898D282EFDEFA4008FB801 /* Loader */,
+				6A898D2C2EFDEFA4008FB801 /* Builtin Meshes */,
+			);
+			path = Mesh;
+			sourceTree = "<group>";
+		};
+		6A898D322EFDEFA4008FB801 /* Input */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D2E2EFDEFA4008FB801 /* GameViewInputExtension.swift */,
+				6A898D2F2EFDEFA4008FB801 /* KeyCodes.swift */,
+				6A898D302EFDEFA4008FB801 /* Keyboard.swift */,
+				6A898D312EFDEFA4008FB801 /* Mouse.swift */,
+			);
+			path = Input;
+			sourceTree = "<group>";
+		};
+		6A898D372EFDEFA4008FB801 /* Display */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D332EFDEFA4008FB801 /* GameView.swift */,
+				6A898D342EFDEFA4008FB801 /* GameViewRenderer.swift */,
+				6A898D362EFDEFA4008FB801 /* Main.storyboard */,
+			);
+			path = Display;
+			sourceTree = "<group>";
+		};
+		6A898D3D2EFDEFA4008FB801 /* Other Files */ = {
+			isa = PBXGroup;
+			children = (
+				6A898D382EFDEFA4008FB801 /* AppDelegate.swift */,
+				6A898D392EFDEFA4008FB801 /* Assets.xcassets */,
+				6A898D3A2EFDEFA4008FB801 /* Game_Engine.entitlements */,
+				6A898D3C2EFDEFA4008FB801 /* Game_Engine.xcdatamodeld */,
+			);
+			path = "Other Files";
 			sourceTree = "<group>";
 		};
 		9788F2D2DAB616519BFF007B /* LICENSE */ = {
@@ -461,6 +923,9 @@
 				37F33EA0243EC86C00F89254 /* LaunchScreen.storyboard in Resources */,
 				37BC7E722460C09900841DB4 /* Temple.mtl in Resources */,
 				37BC7E712460C09900841DB4 /* Temple.obj in Resources */,
+				6A898CC42EFDEF56008FB801 /* samus 2.png in Resources */,
+				6A898CC52EFDEF56008FB801 /* samus_N 2.png in Resources */,
+				6A898CC62EFDEF56008FB801 /* samus 2.obj in Resources */,
 				40E37B7824FCC4D2009E440B /* Catalog.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -473,6 +938,9 @@
 				37F33EC7243EC86C00F89254 /* Main.storyboard in Resources */,
 				37BC7E752460C10000841DB4 /* Temple.obj in Resources */,
 				37F33ECA243EC86C00F89254 /* LaunchScreen.storyboard in Resources */,
+				6A898CBE2EFDEF56008FB801 /* samus 2.png in Resources */,
+				6A898CBF2EFDEF56008FB801 /* samus_N 2.png in Resources */,
+				6A898CC02EFDEF56008FB801 /* samus 2.obj in Resources */,
 				40E37B7924FCC4D2009E440B /* Catalog.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -485,6 +953,9 @@
 				37BC7E762460C10100841DB4 /* Temple.obj in Resources */,
 				37BC7E732460C0FB00841DB4 /* Temple.mtl in Resources */,
 				40E37B7724FCC4D2009E440B /* Catalog.xcassets in Resources */,
+				6A898CC12EFDEF56008FB801 /* samus 2.png in Resources */,
+				6A898CC22EFDEF56008FB801 /* samus_N 2.png in Resources */,
+				6A898CC32EFDEF56008FB801 /* samus 2.obj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -561,6 +1032,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6A898D402EFDFD72008FB801 /* Mouse.swift in Sources */,
 				37F33F52243ED7D000F89254 /* ViewController.swift in Sources */,
 				37F33FA5243FA3D400F89254 /* AAPLFairy.metal in Sources */,
 				373B48A22487311700071CE3 /* SubMesh.swift in Sources */,
@@ -569,11 +1041,13 @@
 				37F33F93243FA3D400F89254 /* AAPLShadow.metal in Sources */,
 				37F33F96243FA3D400F89254 /* AAPLSkybox.metal in Sources */,
 				377EA8032455190000503E06 /* Scene.swift in Sources */,
+				6A898D3F2EFDF7C7008FB801 /* KeyCodes.swift in Sources */,
 				379B6FF62486EFFC00BD38D2 /* Material.swift in Sources */,
 				37F33FA2243FA3D400F89254 /* AAPLGBuffer.metal in Sources */,
 				3752EDD2248C230C00461BB5 /* PipelineStates.swift in Sources */,
 				3772F0E4245C860900C96AF2 /* RenderDestination.swift in Sources */,
 				37267324245217A7007C26CF /* Transform.swift in Sources */,
+				6A898D3E2EFDF782008FB801 /* Keyboard.swift in Sources */,
 				40B9B70F24F453EE0042408F /* SinglePassDeferredRenderer.swift in Sources */,
 				370F1345244A6E6F007A9E8F /* Mesh.swift in Sources */,
 				37F340632447C7BB00F89254 /* TraditionalDeferredRenderer.swift in Sources */,
@@ -629,6 +1103,14 @@
 			isa = PBXVariantGroup;
 			children = (
 				37F33ED7243EC86C00F89254 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		6A898D362EFDEFA4008FB801 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				6A898D352EFDEFA4008FB801 /* Main.storyboard */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -761,7 +1243,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HPTTZS5J27;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				INFOPLIST_FILE = Application/iOS/Info.plist;
@@ -790,7 +1272,7 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HPTTZS5J27;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				INFOPLIST_FILE = Application/iOS/Info.plist;
@@ -870,10 +1352,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HPTTZS5J27;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -901,10 +1384,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CODE_SIGN_IDENTITY = "Mac Developer";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = HPTTZS5J27;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
@@ -965,6 +1449,18 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		6A898D3C2EFDEFA4008FB801 /* Game_Engine.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				6A898D3B2EFDEFA4008FB801 /* Game_Engine.xcdatamodel */,
+			);
+			currentVersion = 6A898D3B2EFDEFA4008FB801 /* Game_Engine.xcdatamodel */;
+			path = Game_Engine.xcdatamodeld;
+			sourceTree = "<group>";
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 37F33E87243EC86A00F89254 /* Project object */;
 }

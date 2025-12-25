@@ -15,9 +15,28 @@ struct PipelineStates {
         descriptor.depthAttachmentPixelFormat = .depth32Float
     }
     
+    lazy var samusShadowGeneration = makeRenderPipelineState(label: "Samus Shadow Generation Stage") { descriptor in
+        descriptor.vertexFunction = library.makeFunction(name: "shadow_samus_vertex")
+        descriptor.depthAttachmentPixelFormat = .depth32Float
+    }
+    
     lazy var gBufferGeneration = makeRenderPipelineState(label: "GBuffer Generation Stage") { descriptor in
         descriptor.vertexFunction = library.makeFunction(name: "gbuffer_vertex")
         descriptor.fragmentFunction = library.makeFunction(name: "gbuffer_fragment")
+        descriptor.vertexDescriptor = vertexDescriptors.basic
+        descriptor.depthAttachmentPixelFormat = depthStencilPixelFormat
+        descriptor.stencilAttachmentPixelFormat = depthStencilPixelFormat
+        
+        if GBufferTextures.attachedInFinalPass {
+            descriptor.colorAttachments[AAPLRenderTargetLighting.rawValue]?.pixelFormat = colorPixelFormat
+        }
+        
+        setRenderTargetPixelFormats(descriptor: descriptor)
+    }
+    
+    lazy var samusGBufferGeneration = makeRenderPipelineState(label: "Samus GBuffer Generation Stage") { descriptor in
+        descriptor.vertexFunction = library.makeFunction(name: "gbuffer_samus_vertex")
+        descriptor.fragmentFunction = library.makeFunction(name: "gbuffer_samus_fragment")
         descriptor.vertexDescriptor = vertexDescriptors.basic
         descriptor.depthAttachmentPixelFormat = depthStencilPixelFormat
         descriptor.stencilAttachmentPixelFormat = depthStencilPixelFormat

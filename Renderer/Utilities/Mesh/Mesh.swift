@@ -32,7 +32,8 @@ struct Mesh {
     init(modelIOMesh: MDLMesh,
          vertexDescriptor: MDLVertexDescriptor,
          textureLoader: MTKTextureLoader,
-         device: MTLDevice) {
+         device: MTLDevice,
+         modelURL: URL? = nil) {
         // Have ModelIO create the tangents from mesh texture coordinates and normals
         modelIOMesh.addTangentBasis(forTextureCoordinateAttributeNamed: MDLVertexAttributeTextureCoordinate,
                                     normalAttributeNamed: MDLVertexAttributeNormal,
@@ -76,7 +77,9 @@ struct Mesh {
             if let modelIOSubmesh = modelIOMesh.submeshes?.object(at: index) as? MDLSubmesh {
                 let subMesh = SubMesh(modelIOSubmesh: modelIOSubmesh,
                                       metalKitSubmesh: metalKitMesh.submeshes[index],
-                                      textureLoader: textureLoader)
+                                      textureLoader: textureLoader,
+                                      device: device,
+                                      modelURL: modelURL)
                 submeshes.append(subMesh)
             }
             
@@ -92,6 +95,7 @@ struct Mesh {
     static func loadMeshes(url: URL,
                            vertexDescriptor: MDLVertexDescriptor,
                            device: MTLDevice) -> [Mesh] {
+        let modelURL = url
         // Create a MetalKit mesh buffer allocator so that ModelIO  will load mesh data directly into
         // Metal buffers accessible by the GPU
         let bufferAllocator = MTKMeshBufferAllocator(device: device)
@@ -111,7 +115,7 @@ struct Mesh {
         // Traverse the ModelIO asset hierarchy to find ModelIO meshes and create app-specific
         // AAPLMesh objects from those ModelIO meshes
         for child in asset.childObjects(of: MDLObject.self) {
-            let assetMeshes = makeMeshes(object: child, vertexDescriptor: vertexDescriptor, textureLoader: textureLoader, device: device)
+            let assetMeshes = makeMeshes(object: child, vertexDescriptor: vertexDescriptor, textureLoader: textureLoader, device: device, modelURL: modelURL)
             meshes.append(contentsOf: assetMeshes)
         }
         
@@ -121,7 +125,8 @@ struct Mesh {
     static func makeMeshes(object: MDLObject,
                            vertexDescriptor: MDLVertexDescriptor,
                            textureLoader: MTKTextureLoader,
-                           device: MTLDevice) -> [Mesh] {
+                           device: MTLDevice,
+                           modelURL: URL? = nil) -> [Mesh] {
         
         var meshes = [Mesh]()
         
@@ -131,7 +136,8 @@ struct Mesh {
             let newMesh = Mesh(modelIOMesh: mesh,
                                vertexDescriptor: vertexDescriptor,
                                textureLoader: textureLoader,
-                               device: device)
+                               device: device,
+                               modelURL: modelURL)
             meshes.append(newMesh)
         }
         
@@ -140,7 +146,7 @@ struct Mesh {
         if object.conforms(to: MDLObjectContainerComponent.self) {
             
             for child in object.children.objects {
-                let childMeshes = makeMeshes(object: child, vertexDescriptor: vertexDescriptor, textureLoader: textureLoader, device: device)
+                let childMeshes = makeMeshes(object: child, vertexDescriptor: vertexDescriptor, textureLoader: textureLoader, device: device, modelURL: modelURL)
                 meshes.append(contentsOf: childMeshes)
             }
         }

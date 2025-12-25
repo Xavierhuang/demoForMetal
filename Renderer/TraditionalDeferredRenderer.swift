@@ -99,7 +99,8 @@ extension TraditionalDeferredRenderer {
                         encodeDirectionalLightingStage(using: renderEncoder)
                         encodeLightMaskStage(using: renderEncoder)
                         encodePointLightStage(using: renderEncoder)
-                        encodeSkyboxStage(using: renderEncoder)
+                        // Skybox disabled to remove dark background
+                        // encodeSkyboxStage(using: renderEncoder)
                         encodeFairyBillboardStage(using: renderEncoder)
             }
         }

@@ -81,6 +81,9 @@ typedef struct
     matrix_float4x4 temple_modelview_matrix;
     matrix_float4x4 temple_model_matrix;
     matrix_float3x3 temple_normal_matrix;
+    matrix_float4x4 samus_modelview_matrix;
+    matrix_float4x4 samus_model_matrix;
+    matrix_float3x3 samus_normal_matrix;
     float shininess_factor;
 
     float fairy_size;
@@ -89,6 +92,8 @@ typedef struct
     matrix_float4x4 sky_modelview_matrix;
     matrix_float4x4 shadow_mvp_matrix;
     matrix_float4x4 shadow_mvp_xform_matrix;
+    matrix_float4x4 samus_shadow_mvp_matrix;
+    matrix_float4x4 samus_shadow_mvp_xform_matrix;
 
     vector_float4 sun_eye_direction;
     vector_float4 sun_color;
